@@ -39,7 +39,7 @@ jobs:
         run: |
           set -u
           npm install -g wrangler@3
-          for PROJECT in devspark devspark-eg devspark-egypt; do
+          for PROJECT in devspark-eg devspark-egypt; do
             echo "Trying Cloudflare Pages project: $PROJECT"
             if wrangler pages project list 2>/dev/null | grep -qw "$PROJECT"; then
               echo "Project $PROJECT already exists in this account."
