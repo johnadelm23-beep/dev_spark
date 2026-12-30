@@ -1,0 +1,61 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_KEY: ${{ secrets.CLOUDFLARE_GLOBAL_API_KEY }}
+      CLOUDFLARE_EMAIL: ${{ secrets.CLOUDFLARE_EMAIL }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare static site
+        run: |
+          mkdir -p dist
+          cp index.html style.css script.js logo.jpg dist/
+          cp -r images dist/
+          ls -la dist dist/images
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Deploy to Cloudflare Pages
+        run: |
+          set -u
+          npm install -g wrangler@3
+          for PROJECT in devspark devspark-eg devspark-egypt; do
+            echo "Trying Cloudflare Pages project: $PROJECT"
+            if wrangler pages project list 2>/dev/null | grep -qw "$PROJECT"; then
+              echo "Project $PROJECT already exists in this account."
+            else
+              if ! wrangler pages project create "$PROJECT" --production-branch main; then
+                echo "Could not create $PROJECT (name may be taken), trying next name."
+                continue
+              fi
+            fi
+            if wrangler pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true; then
+              echo "DEPLOYED_PROJECT=$PROJECT" >> "$GITHUB_ENV"
+              echo "### Deployed to Cloudflare Pages" >> "$GITHUB_STEP_SUMMARY"
+              echo "https://$PROJECT.pages.dev/" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "Deploy failed for $PROJECT, trying next name."
+          done
+          echo "All project names failed."
+          exit 1
