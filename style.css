@@ -112,7 +112,7 @@ img{max-width:100%;display:block}
 /* About */
 .about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:3.5rem;align-items:start}
 .about-grid p{color:var(--muted);margin-top:1rem}
-.tech-line{font-family:'Inter',sans-serif;font-size:.9rem;color:#8a92ab;text-align:right}
+.tech-line{font-family:'Inter',sans-serif;font-size:.9rem;color:#8a92ab;text-align:start}
 .about-card{border:1px solid var(--line);border-radius:var(--radius);padding:2rem;background:var(--bg-alt)}
 .about-card h3{font-size:1.3rem;font-weight:700;color:var(--navy)}
 .about-card p{margin-top:.35rem}
@@ -175,3 +175,23 @@ img{max-width:100%;display:block}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* Language toggle + modern formal refresh */
+.lang-btn{background:transparent;border:1px solid var(--line);border-radius:999px;padding:.42rem .95rem;font-family:'Inter',sans-serif;font-weight:700;font-size:.88rem;color:var(--navy);cursor:pointer;transition:border-color .2s,color .2s,transform .2s}
+.lang-btn:hover{border-color:var(--violet);color:var(--violet);transform:translateY(-1px)}
+html[lang="en"] body{font-family:'Inter','IBM Plex Sans Arabic',sans-serif}
+html[lang="en"] h1,html[lang="en"] h2{letter-spacing:-.02em}
+.site-header{background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{padding:104px 0 92px}
+.hero h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.25}
+.section{padding:96px 0}
+.service,.work-card,.price-card,.process-grid li,.about-card{border-radius:16px}
+.service{margin:0;border:1px solid var(--line)}
+.services-grid{gap:1.2rem;border:none}
+.work-card,.price-card{box-shadow:0 2px 10px rgba(11,16,38,.04)}
+.btn{border-radius:999px;padding:.78rem 1.7rem}
+.hero-panel{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.about-photo{border-radius:14px}
+.section-label{display:flex;align-items:center;gap:.7rem}
+.section-label::after{margin-top:0;width:36px}
+@media(max-width:860px){.lang-btn{margin-inline-start:auto}.menu-btn{margin-inline-start:0}}
