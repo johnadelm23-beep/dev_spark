@@ -28,6 +28,7 @@ jobs:
           mkdir -p dist
           cp index.html style.css script.js logo.jpg dist/
           cp -r images dist/
+          cp -r thehammer dist/
           ls -la dist dist/images
 
       - name: Setup Node.js
